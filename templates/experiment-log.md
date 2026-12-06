@@ -1,0 +1,12 @@
+# Experiment record — duplicate per run
+- Run ID / timestamp / commit / seed / machine / domain:
+- Research question and predeclared hypothesis:
+- Dataset version, license, manifest hash, split counts, group checks:
+- Config file/hash, feature params, model, calibration pool and budget:
+- Commands, actual exit codes, hardware and environment:
+- Output paths: predictions, metrics, plots, logs:
+- Results: AUROC, AUPRC, pAUC definition, FPR, recall, coverage, selective error, count, latency, uncertainty:
+- Sample selection and stop reason; total verification burden:
+- Comparison against baseline and failed hypotheses:
+- Limitations, unexpected outcomes and next action:
+- Was final holdout touched? If so do not retune and reuse as untouched:
