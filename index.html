@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeSense · Acoustic inspection preview</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #1c2b26; background: #f4f5ef; }
+  main { max-width: 46rem; padding: 2rem 1rem; margin: auto; }
+  h1 { font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -.06em; margin: .2em 0; }
+  details { background: white; border: 1px solid #cdd6ce; border-radius: .6rem; padding: 1rem; margin: .5rem 0; }
+  summary { cursor: pointer; }
+  strong { display: inline-block; margin-inline-start: .4rem; color: #205743; }
+  dd { margin: 0 0 .6rem; } a { color: #205743; }
+  :focus-visible { outline: 3px solid #126fd1; outline-offset: 3px; }
+</style>
+<main>
+  <header><p>Acoustic inspection preview</p><h1>ForgeSense</h1>
+    <p>Explore three synthetic recordings evaluated by the ForgeSense pipeline.</p>
+  </header>
+  <section aria-labelledby="examples">
+    <h2 id="examples">Synthetic fixture smoke test</h2>
+    <p>Coverage 67% across 3 generated clips.</p>
+    <details>
+          <summary>Reference-like tone <strong>No anomaly detected</strong></summary>
+          <dl><dt>Distance score</dt><dd>0</dd><dt>Reasons</dt><dd>at or below threshold</dd></dl>
+        </details>
+<details>
+          <summary>Different-frequency tone <strong>Review recommended</strong></summary>
+          <dl><dt>Distance score</dt><dd>79.1311</dd><dt>Reasons</dt><dd>above threshold</dd></dl>
+        </details>
+<details>
+          <summary>Silence <strong>Uncertain</strong></summary>
+          <dl><dt>Distance score</dt><dd>Unavailable</dd><dt>Reasons</dt><dd>poor audio quality</dd></dl>
+        </details>
+  </section>
+  <p>Use the local demo to inspect your own WAV recordings. Follow your usual inspection and maintenance procedures.</p>
+  <p><a href="https://github.com/shaypat112/ForgeSense/blob/main/notes/m8.md">Run ForgeSense locally</a></p>
+</main>
