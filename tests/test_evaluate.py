@@ -162,6 +162,36 @@ def test_evaluation_symlink_cannot_escape_data_root(frozen_run):
     assert not frozen_run[-1].exists()
 
 
+def test_fixture_evaluation_and_local_inspection_agree(frozen_run):
+    _, _, profile, audio_root, out = frozen_run
+    metrics = evaluate_run(*frozen_run)
+    with (out / "predictions.csv").open(newline="") as stream:
+        predictions = list(csv.DictReader(stream))
+
+    app = create_app([profile], [f"demo={out / 'metrics.json'}"])
+    with TestClient(app, base_url="http://localhost") as client:
+        profiles = client.get("/v1/profiles")
+        assert profiles.status_code == 200
+        assert [item["profile_id"] for item in profiles.json()] == ["fixture"]
+        assert [item["clip_id"] for item in predictions] == ["normal", "abnormal", "quiet"]
+        for prediction in predictions:
+            clip = audio_root / f"{prediction['clip_id']}.wav"
+            response = client.post(
+                "/v1/inspect",
+                data={"profile_id": "fixture"},
+                files={"wav": (clip.name, clip.read_bytes(), "audio/wav")},
+            )
+            assert response.status_code == 200
+            result = response.json()
+            assert result["decision"] == prediction["decision"]
+            score = prediction["score"]
+            assert result["score"] == (pytest.approx(float(score)) if score else None)
+
+        summary = client.get("/v1/runs/demo/summary")
+        assert summary.status_code == 200
+        assert summary.json() == {"run_id": "demo", **metrics}
+
+
 def test_approved_run_summary_exposes_only_public_metrics(frozen_run):
     metrics = evaluate_run(*frozen_run)
     path = frozen_run[-1] / "metrics.json"
