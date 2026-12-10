@@ -21,11 +21,13 @@
   an endpoint for explicitly approved aggregate run summaries. The
   latest local run passed 101 tests and Ruff. No benchmark data was
   downloaded and no detection performance was measured.
+- M8 adds a loopback Next.js interface for profile selection, WAV inspection,
+  and approved run summaries. The browser smoke test used synthetic fixtures.
 
 See [M0 notes](notes/m0.md), [M1 notes](notes/m1.md),
 [M2 notes](notes/m2.md), [M3 notes](notes/m3.md), [M4 notes](notes/m4.md),
-[M5 notes](notes/m5.md), [M6 notes](notes/m6.md), and [M7 notes](notes/m7.md)
-for test evidence, AI assistance, and student exercises.
+[M5 notes](notes/m5.md), [M6 notes](notes/m6.md), [M7 notes](notes/m7.md),
+and [M8 notes](notes/m8.md) for test evidence, AI assistance, and student exercises.
 
 ## Next milestone work
 
@@ -44,4 +46,4 @@ for test evidence, AI assistance, and student exercises.
    and development settings are approved and frozen. The current CLI
    scores one saved kNN profile per run. Keep test labels, embeddings,
    and scores out of calibration and tuning.
-5. Build the M8 local demo against the M7 inspection and run summary APIs.
+5. Review the M8 demo and record student contributions before M9.
