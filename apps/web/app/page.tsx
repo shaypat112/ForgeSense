@@ -69,6 +69,7 @@ function metric(value: number | null) {
   }).format(value);
 }
 
+
 function percent(value: number | null) {
   return value === null ? "Unavailable" : new Intl.NumberFormat("en", {
     style: "percent", maximumFractionDigits: 1,
@@ -85,6 +86,7 @@ export default function Demo() {
     try {
       const value = await request<Profile[]>("/v1/profiles");
       setProfiles({ state: "success", value: value.filter(profile => profile.ready) });
+
     } catch (error) {
       setProfiles({ state: "error", message: message(error) });
     }
