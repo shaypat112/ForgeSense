@@ -1,51 +1,55 @@
 # ForgeSense progress
 
-## Current state
+## Demo for submission
 
-- M0 has the Drive planning pack, Python 3.12.13 scaffold, synthetic WAV
-  smoke test, GitHub Actions workflow, and a locally verified uv lockfile.
-  GitHub Actions passed on the M8 push.
-- M1 has a fixture-tested manifest parser and split validator. It checks
-  split roles, duplicate IDs and paths, and declared hashes and recording
-  groups across splits. It reports missing group IDs and split counts.
-- M2 has bounded WAV preprocessing and a deterministic 128-feature log-Mel
-  representation.
-- M3 has RMS and kNN scoring, seeded random fixed budgets, and thresholds
-  from separate normal validation features.
-- M4 adds fixed diverse enrollment and adaptive stopping with checkpoint
-  history.
-- M5 adds reason-coded decisions and abstention metrics.
-- M6 has versioned kNN profiles and a frozen evaluation CLI with
-  fixture-verified run export.
-- M7 has local profile listing, WAV inspection over HTTP and CLI, and
-  an endpoint for explicitly approved aggregate run summaries. The
-  latest local run passed 101 tests and Ruff. No benchmark data was
-  downloaded and no detection performance was measured.
-- M8 adds a loopback Next.js interface for profile selection, WAV inspection,
-  and approved run summaries. The browser smoke test used synthetic fixtures.
-- M9 adds a fixture check from frozen evaluation through the local inspection
-  and run summary API. Fresh Python and web installs passed with cached
-  dependencies. See [M9 notes](notes/m9.md).
+- **Shareable preview:** [ForgeSense on GitHub Pages](https://shaypat112.github.io/ForgeSense/).
+  Visitors can expand three examples to see decisions, scores, and reason codes
+  from a synthetic fixture run. The page is labeled as a smoke test.
+- **Live product walkthrough:** Follow the [local demo instructions](notes/m8.md)
+  to generate the fixture profile and WAVs, start FastAPI and Next.js, and open
+  [the local interface](http://127.0.0.1:3000). Select the `fixture` profile,
+  upload `normal.wav`, `abnormal.wav`, and `quiet.wav`, and show the three
+  decision states. Enter run ID `demo` to view the labeled evaluation summary.
+  Use the local walkthrough for the screen recording or a live presentation.
 
-See [M0 notes](notes/m0.md), [M1 notes](notes/m1.md),
-[M2 notes](notes/m2.md), [M3 notes](notes/m3.md), [M4 notes](notes/m4.md),
-[M5 notes](notes/m5.md), [M6 notes](notes/m6.md), [M7 notes](notes/m7.md),
-and [M8 notes](notes/m8.md) for test evidence, AI assistance, and student exercises.
+## What is done
 
-## Next milestone work
+| Milestone | Implemented and verified with fixtures |
+|---|---|
+| M0–M2 | Locked Python environment, manifest and split validation, WAV preprocessing, and deterministic log-Mel features. |
+| M3–M5 | RMS and kNN scoring, random and diverse enrollment, adaptive stopping, and reason-coded decisions and abstention. |
+| M6–M7 | Saved kNN profiles, frozen single-profile evaluation export, local CLI and FastAPI inspection, and approved summaries. |
+| M8–M9 | Next.js inspection interface, browser smoke test, clean locked install rehearsal, and evaluator-to-API parity test. |
 
-1. Finish M1 once the benchmark protocol is approved. The published MIMII
-   DUE metadata gives three target-normal training clips per fan section,
-   below the first planned budget of five, and does not establish session
-   groups. Review a separate normal pool or a revised held-out protocol
-   before approving an archive download. See the M1 notes for provenance
-   and pending archive, hash and duplicate checks.
-2. Review M2–M5 fixture evidence and record the student's contribution.
-   Run development comparisons and choose the abstention margin once M1
-   provides approved data.
-3. Finish M6 benchmark comparisons and figures once M1 supplies data
-   and development settings are approved and frozen. The current CLI
-   scores one saved kNN profile per run. Keep test labels, embeddings,
-   and scores out of calibration and tuning.
-4. Review the demo, record student contributions, and prepare the
-   student-authored report and video after benchmark verification.
+At source commit `92d0bd4`, 102 Python tests, Ruff, and the Next.js production
+build passed. The GitHub Actions Python workflow also passed. Headless Chrome
+verified successful inspection, uncertain results, malformed uploads, and
+approved summaries against the local API. The public preview is deployed from
+`gh-pages` commit `65a2fc9`. [CI run](https://github.com/shaypat112/ForgeSense/actions/runs/48638623906)
+· [Reproducibility notes](notes/m9.md) · [Preview build instructions](apps/preview/README.md)
+
+## What remains
+
+1. **Rehearse the submission demo on the presenting machine.** Run the local
+   fixture walkthrough from a clean checkout, capture the student-narrated
+   recording, and verify the public link in a signed-out browser. Confirm with
+   the Team Leader which demo format the submission calls for and whether
+   fixture-only evidence is sufficient. Submission-format confirmation and
+   the final recording are pending.
+2. **Approve and audit the benchmark data.** The DCASE 2022 fan pilot proposes
+   separate target-normal enrollment and validation pools and reserves one
+   section for a frozen check. Obtain Team Leader approval of the protocol
+   and explicit download approval before acquiring the archive. Then verify
+   its checksum and audit group provenance and duplicates. Archive checks
+   and real-data manifest validation are **NOT RUN**.
+   [Benchmark proposal](notes/m1.md)
+3. **Run the benchmark and publish honest evidence in the submission.** Run
+   comparable development policies on the approved normal pool, freeze the
+   settings, and evaluate the held-out section. The current evaluator handles
+   one saved kNN profile per run. The comparison still needs repeatable
+   profile generation across policies and seeds, plus budget and performance
+   figures. Real benchmark evaluation is **NOT RUN**.
+4. **Finish the student-authored materials.** Record the student's code
+   contributions and AI assistance, and complete the report and video in
+   the student's own words. Describe the hosted figures as software smoke-test
+   evidence. Detection performance and enrollment savings remain unmeasured.

@@ -22,7 +22,7 @@ flowchart TD
 ## Planned repository layout (not implemented)
 ```text
 ForgeSense/
-  AGENTS.md, MASTER_CODEX_PROMPT.md, README.md
+  AGENTS.md, README.md, Progress.md
   docs/, research/, planning/, templates/
   pyproject.toml, uv.lock, .gitignore
   src/forgesense/
